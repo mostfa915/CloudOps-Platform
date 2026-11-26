@@ -7,13 +7,12 @@ from app.core.jwt import decode_access_token
 from app.db.database import get_db
 from app.models import User
 
-
 bearer_scheme = HTTPBearer()
 
 
 def get_current_user(
-    credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme),
-    db: Session = Depends(get_db),
+    credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme),  # noqa: B008
+    db: Session = Depends(get_db),  # noqa: B008
 ) -> User:
     unauthorized = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,

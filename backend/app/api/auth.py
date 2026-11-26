@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
-from app.core.jwt import create_access_token
 from app.core.dependencies import get_current_user
+from app.core.jwt import create_access_token
 from app.db.database import get_db
 from app.schemas import TokenResponse, UserCreate, UserLogin, UserResponse
 from app.services.user_service import (
@@ -20,7 +20,7 @@ router = APIRouter(prefix="/api/auth", tags=["Authentication"])
     response_model=UserResponse,
     status_code=status.HTTP_201_CREATED,
 )
-def register(user_data: UserCreate, db: Session = Depends(get_db)):
+def register(user_data: UserCreate, db: Session = Depends(get_db)):  # noqa: B008
     if get_user_by_email(db, str(user_data.email)):
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
@@ -37,7 +37,7 @@ def register(user_data: UserCreate, db: Session = Depends(get_db)):
 
 
 @router.post("/login", response_model=TokenResponse)
-def login(user_data: UserLogin, db: Session = Depends(get_db)):
+def login(user_data: UserLogin, db: Session = Depends(get_db)):  # noqa: B008
     user = authenticate_user(
         db,
         email=str(user_data.email),
@@ -61,5 +61,5 @@ def login(user_data: UserLogin, db: Session = Depends(get_db)):
 
 
 @router.get("/me", response_model=UserResponse)
-def get_me(current_user=Depends(get_current_user)):
+def get_me(current_user=Depends(get_current_user)):  # noqa: B008
     return current_user
