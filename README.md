@@ -278,3 +278,34 @@ Sévérités surveillées :
 - CRITICAL
 
 Note : le premier scan est configuré en mode diagnostic avec exit-code 0. Les résultats doivent être analysés et les vulnérabilités corrigées avant de rendre le contrôle bloquant.
+
+## Phase 10 - HashiCorp Vault
+
+### Objectif
+Centraliser et sécuriser les secrets de l'application CloudOps Platform.
+
+### Installation
+- Déploiement de HashiCorp Vault dans Kubernetes.
+- Installation via le chart Helm officiel HashiCorp.
+- Namespace Kubernetes : vault.
+- Interface Vault accessible localement sur le port 8200.
+
+### Configuration
+- Mode dev pour environnement de laboratoire.
+- Activation du moteur KV version 2.
+- Création du chemin cloudops/backend.
+- Stockage de secrets de démonstration :
+  - database_password
+  - jwt_secret
+  - environment
+  - application
+
+### Sécurité
+- Token racine conservé localement dans .vault-root-token.
+- Fichier exclu du dépôt Git avec .gitignore.
+- Aucune valeur sensible de démonstration affichée dans les logs.
+
+### Important
+Le mode dev est réservé à l'apprentissage : stockage en mémoire,
+pas de haute disponibilité ni de persistance garantie.
+Ne pas utiliser cette configuration en production.
