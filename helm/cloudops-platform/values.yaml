@@ -1,0 +1,20 @@
+postgres:
+  image: postgres:16-alpine
+  pullPolicy: Always
+  storagePath: /var/local/cloudops-postgres
+
+backend:
+  image: cloudops-platform-backend:latest
+  pullPolicy: IfNotPresent
+  port: 8000
+  replicas: 1
+
+frontend:
+  image: cloudops-platform-frontend:latest
+  pullPolicy: IfNotPresent
+  port: 80
+  nodePort: 30080
+  replicas: 1
+
+secrets:
+  name: cloudops-secrets

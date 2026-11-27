@@ -197,3 +197,19 @@ kubectl get deployments -n cloudops-dev
 - Health check : http://localhost:8081/health
 
 Les secrets sont stockés dans Kubernetes Secret cloudops-secrets. PostgreSQL utilise un stockage persistant local dans le nœud Kind.
+
+## Phase 7 - Helm
+
+Le déploiement de CloudOps est maintenant géré avec Helm.
+
+Chart : helm/cloudops-platform
+Release : cloudops
+Namespace : cloudops-dev
+
+Commandes utiles :
+```bash
+helm lint helm/cloudops-platform
+helm upgrade --install cloudops ./helm/cloudops-platform -n cloudops-dev
+helm list -n cloudops-dev
+helm status cloudops -n cloudops-dev
+```
