@@ -161,3 +161,39 @@ Upcoming:
 Mostfa WARRAD
 
 GitHub: https://github.com/mostfa915
+
+## Phase 6 - Kubernetes avec Kind
+
+Cluster local : cloudops-cluster
+Namespace : cloudops-dev
+
+| Composant | Technologie | Service |
+|---|---|---|
+| Frontend | Angular / Nginx | NodePort 30080 |
+| Backend | FastAPI | ClusterIP 8000 |
+| Base de données | PostgreSQL 16 | ClusterIP 5432 |
+
+### Accès
+- Frontend : http://localhost:8081
+- API : http://localhost:8081/docs
+- Health : http://localhost:8081/health
+
+### Vérification
+```bash
+kubectl get pods -n cloudops-dev
+kubectl get services -n cloudops-dev
+kubectl get deployments -n cloudops-dev
+```
+
+## Phase 6 - Kubernetes avec Kind
+
+- Cluster : cloudops-cluster
+- Namespace : cloudops-dev
+- Frontend Angular/Nginx : NodePort 30080
+- Backend FastAPI : ClusterIP 8000
+- PostgreSQL 16 : ClusterIP 5432
+- Frontend : http://localhost:8081
+- API : http://localhost:8081/docs
+- Health check : http://localhost:8081/health
+
+Les secrets sont stockés dans Kubernetes Secret cloudops-secrets. PostgreSQL utilise un stockage persistant local dans le nœud Kind.
