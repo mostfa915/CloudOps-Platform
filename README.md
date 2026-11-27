@@ -309,3 +309,36 @@ Centraliser et sécuriser les secrets de l'application CloudOps Platform.
 Le mode dev est réservé à l'apprentissage : stockage en mémoire,
 pas de haute disponibilité ni de persistance garantie.
 Ne pas utiliser cette configuration en production.
+
+## Phase 11 - Prometheus et Grafana
+
+### Objectif
+Déployer une solution de monitoring Kubernetes.
+
+### Technologies
+- Prometheus : collecte des métriques.
+- Grafana : visualisation et dashboards.
+- Alertmanager : gestion des alertes.
+- Node Exporter : métriques des nœuds.
+- Kube State Metrics : état des ressources Kubernetes.
+- Prometheus Operator : gestion du monitoring.
+
+### Installation
+- Helm chart : kube-prometheus-stack.
+- Namespace : monitoring.
+- Release : monitoring.
+
+### Accès local
+- Prometheus : http://localhost:9090
+- Grafana : http://localhost:3000
+- Identifiant Grafana : admin.
+- Mot de passe : fichier local .grafana-admin-password.
+
+### Vérifications
+- Pods Kubernetes : Running.
+- Prometheus : Healthy.
+- Grafana API : database ok.
+
+### Sécurité
+Le mot de passe Grafana est exclu du dépôt Git.
+Ne jamais publier les secrets.
