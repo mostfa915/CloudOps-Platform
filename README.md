@@ -1,1 +1,163 @@
-# CloudOps-Platform
+# CloudOps Platform
+
+A full-stack DevOps and Cloud Engineering portfolio project.
+
+## Overview
+
+CloudOps Platform is designed to demonstrate modern DevOps practices, backend development, automation, security and monitoring.
+
+The backend is built with Python and FastAPI. The frontend will use Angular.
+
+## Current Features
+
+- FastAPI REST API
+- User registration and authentication
+- JWT access tokens
+- Password hashing with Argon2
+- PostgreSQL database integration
+- SQLAlchemy ORM
+- Automated tests with Pytest
+- Code quality checks with Ruff
+- Local PostgreSQL deployment with Docker Compose
+
+## Technology Stack
+
+| Area | Technologies |
+|---|---|
+| Backend | Python, FastAPI |
+| Frontend | Angular (planned) |
+| Database | PostgreSQL, SQLAlchemy |
+| Authentication | JWT, Argon2 |
+| Containers | Docker, Docker Compose |
+| Testing | Pytest, HTTPX |
+| Code Quality | Ruff |
+
+## DevOps Roadmap
+
+| Area | Technologies |
+|---|---|
+| CI/CD | GitHub Actions |
+| Orchestration | Kubernetes, Kind |
+| Package Management | Helm |
+| GitOps | Argo CD |
+| Security | Trivy, HashiCorp Vault |
+| Monitoring | Prometheus, Grafana |
+| Logging | Loki, Grafana Alloy |
+| Observability | OpenTelemetry |
+| Performance Testing | k6 |
+| Infrastructure as Code | Terraform, Ansible |
+
+## Project Structure
+
+- backend/ : FastAPI application and tests
+- frontend/ : Angular application
+- docker/ : Docker configuration
+- k8s/ : Kubernetes manifests
+- helm/ : Helm charts
+- argocd/ : GitOps configuration
+- terraform/ : Infrastructure as Code
+- ansible/ : Configuration management
+- security/ : Security tools
+- monitoring/ : Monitoring and observability
+- tests/ : Performance tests
+- .github/ : CI/CD workflows
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.12+
+- Docker
+- Docker Compose
+- Git
+
+### 1. Clone the repository
+
+    git clone https://github.com/mostfa915/CloudOps-Platform.git
+    cd CloudOps-Platform
+
+### 2. Configure PostgreSQL
+
+Create a root .env file with:
+
+    POSTGRES_USER=cloudops
+    POSTGRES_PASSWORD=cloudops_password
+    POSTGRES_DB=cloudops_db
+
+Start PostgreSQL:
+
+    docker compose up -d
+
+### 3. Configure the backend
+
+Copy the example configuration:
+
+    cp backend/.env.example backend/.env
+
+Set DATABASE_URL to:
+
+    postgresql+psycopg://cloudops:cloudops_password@localhost:5432/cloudops_db
+
+Set SECRET_KEY to a secure random value. Never commit real secrets.
+
+### 4. Install dependencies
+
+    python3 -m venv backend/.venv
+    source backend/.venv/bin/activate
+    python -m pip install -r backend/requirements.txt
+
+### 5. Initialize the database
+
+    PYTHONPATH=backend python -m app.db.init_db
+
+### 6. Start the API
+
+    python -m uvicorn app.main:app --reload --app-dir backend --host 0.0.0.0 --port 8000
+
+API documentation: http://localhost:8000/docs
+
+Health check: http://localhost:8000/health
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | / | Welcome message |
+| GET | /health | Health check |
+| POST | /api/auth/register | Register a user |
+| POST | /api/auth/login | Authenticate and receive a JWT |
+| GET | /api/auth/me | Get authenticated user profile |
+
+## Run Automated Tests
+
+    PYTHONPATH=backend python -m pytest backend/tests/ -v
+
+## Run Code Quality Checks
+
+    python -m ruff check backend/app backend/tests
+
+## Project Status
+
+Backend development is in progress.
+
+Implemented:
+- FastAPI REST API
+- PostgreSQL integration
+- JWT authentication
+- Argon2 password hashing
+- Protected user profile endpoint
+- Six automated authentication tests
+- Ruff code quality checks
+
+Upcoming:
+- Angular frontend
+- Docker containerization of the application
+- CI/CD with GitHub Actions
+- Kubernetes deployment
+- Monitoring and security tools
+
+## Author
+
+Mostfa WARRAD
+
+GitHub: https://github.com/mostfa915
