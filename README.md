@@ -213,3 +213,36 @@ helm upgrade --install cloudops ./helm/cloudops-platform -n cloudops-dev
 helm list -n cloudops-dev
 helm status cloudops -n cloudops-dev
 ```
+
+## Phase 8 - Argo CD GitOps
+
+### Objectif
+Automatiser le déploiement de CloudOps Platform avec Argo CD et GitOps.
+
+### Réalisations
+- Installation d'Argo CD dans le namespace argocd.
+- Connexion au dépôt GitHub privé CloudOps-Platform.
+- Configuration d'une application Argo CD basée sur le Helm Chart.
+- Synchronisation de la branche main.
+- Activation de l'auto-sync et du self-heal.
+- Configuration de prune à false pour protéger les ressources existantes.
+- Déploiement ciblant le namespace cloudops-dev.
+
+### Configuration
+- Application : cloudops-platform
+- Dépôt : https://github.com/mostfa915/CloudOps-Platform.git
+- Branche : main
+- Chemin Helm : helm/cloudops-platform
+- Namespace Argo CD : argocd
+- Namespace cible : cloudops-dev
+
+### Vérifications
+- Argo CD : Synced
+- Application : Healthy
+- Backend, Frontend et PostgreSQL : Running
+- Frontend : HTTP 200
+- Backend Health : healthy
+- API Docs : HTTP 200
+
+### Sécurité
+Accès au dépôt privé via un token GitHub dédié en lecture seule, stocké dans un Secret Kubernetes. Ne jamais versionner ce secret.
