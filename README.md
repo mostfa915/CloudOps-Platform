@@ -246,3 +246,35 @@ Automatiser le déploiement de CloudOps Platform avec Argo CD et GitOps.
 
 ### Sécurité
 Accès au dépôt privé via un token GitHub dédié en lecture seule, stocké dans un Secret Kubernetes. Ne jamais versionner ce secret.
+
+## Phase 9 - Trivy DevSecOps
+
+### Objectif
+Intégrer l'analyse de sécurité dans le cycle de développement CloudOps Platform.
+
+### Réalisations
+- Installation de Trivy.
+- Analyse du système de fichiers du projet.
+- Détection des vulnérabilités des dépendances.
+- Détection des mauvaises configurations.
+- Recherche de secrets exposés.
+- Analyse des images Docker Backend, Frontend et PostgreSQL lorsqu'elles sont disponibles localement.
+- Création d'un workflow GitHub Actions dédié à la sécurité.
+
+### GitHub Actions
+Workflow : .github/workflows/security.yml
+
+Déclenchement :
+- Push sur main.
+- Pull Request vers main.
+
+Scanners :
+- vuln
+- misconfig
+- secret
+
+Sévérités surveillées :
+- HIGH
+- CRITICAL
+
+Note : le premier scan est configuré en mode diagnostic avec exit-code 0. Les résultats doivent être analysés et les vulnérabilités corrigées avant de rendre le contrôle bloquant.
