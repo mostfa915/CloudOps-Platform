@@ -342,3 +342,34 @@ Déployer une solution de monitoring Kubernetes.
 ### Sécurité
 Le mot de passe Grafana est exclu du dépôt Git.
 Ne jamais publier les secrets.
+
+## Phase 12 - Centralisation des logs avec Loki et Grafana Alloy
+
+### Objectif
+Centraliser les logs des workloads Kubernetes et les consulter depuis Grafana.
+
+### Technologies
+- Loki : stockage et interrogation des logs.
+- Grafana Alloy : collecte et transfert des logs Kubernetes.
+- Grafana : visualisation des logs via une source de données Loki.
+
+### Installation
+- Loki déployé avec Helm dans le namespace monitoring.
+- Grafana Alloy déployé en DaemonSet dans le namespace monitoring.
+- Découverte automatique des pods Kubernetes.
+- Transmission des logs vers Loki via son endpoint HTTP.
+
+### Configuration
+- Collecte des logs des pods Kubernetes avec Alloy.
+- Configuration de Loki comme destination des logs.
+- Ajout de Loki comme datasource Grafana via ConfigMap.
+
+### Vérifications
+- Pods Loki et Alloy : Running.
+- Réception des logs confirmée par les réponses HTTP 204 de Loki.
+- Requête Loki `/loki/api/v1/query_range` exécutée avec succès.
+- Logs du pod `loki-canary` retrouvés dans les résultats de recherche.
+
+### Architecture
+Kubernetes Pods -> Grafana Alloy -> Loki -> Grafana
+
