@@ -18,15 +18,14 @@ Performed smoke and progressive load testing with Grafana k6:
 of 3.26 ms and p95 of 6.39 ms on the tested backend
 health endpoint.
 
-Terraform and Ansible implementation should be added
-to this description after their successful validation.
+Implemented infrastructure automation with Terraform to manage Kubernetes resources, including namespace, ResourceQuota and LimitRange. Used Ansible to validate Kubernetes infrastructure and automate verification reporting.
 
 ## Technologies
 
 Python, FastAPI, Angular, PostgreSQL, Docker, Docker Compose,
 GitHub Actions, Kubernetes, Kind, Helm, Argo CD, Trivy,
 HashiCorp Vault, Prometheus, Grafana, Loki, Grafana Alloy,
-OpenTelemetry, Jaeger, Grafana k6.
+OpenTelemetry, Jaeger, Grafana k6, Terraform, Ansible.
 
 ## LinkedIn project description
 
