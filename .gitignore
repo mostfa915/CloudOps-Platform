@@ -44,3 +44,13 @@ tfplan
 *.tfvars
 !*.tfvars.example
 crash.log
+
+# Terraform local state and plans
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+*.tfvars
+!*.tfvars.example
+crash.log

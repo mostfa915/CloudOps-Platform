@@ -1,0 +1,84 @@
+---
+- name: CloudOps Platform - Kubernetes validation
+  hosts: local
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Verify Kubernetes API
+      ansible.builtin.command:
+        argv:
+          - kubectl
+          - get
+          - --raw=/readyz
+      register: api_check
+      changed_when: false
+
+    - name: Verify namespace
+      ansible.builtin.command:
+        argv:
+          - kubectl
+          - get
+          - namespace
+          - cloudops-iac
+          - -o
+          - name
+      register: namespace_check
+      changed_when: false
+
+    - name: Verify ResourceQuota
+      ansible.builtin.command:
+        argv:
+          - kubectl
+          - get
+          - resourcequota
+          - cloudops-iac-quota
+          - -n
+          - cloudops-iac
+          - -o
+          - name
+      register: quota_check
+      changed_when: false
+
+    - name: Verify LimitRange
+      ansible.builtin.command:
+        argv:
+          - kubectl
+          - get
+          - limitrange
+          - cloudops-iac-limits
+          - -n
+          - cloudops-iac
+          - -o
+          - name
+      register: limit_check
+      changed_when: false
+
+    - name: Validate all resources
+      ansible.builtin.assert:
+        that:
+          - api_check.stdout == "ok"
+          - namespace_check.stdout == "namespace/cloudops-iac"
+          - quota_check.stdout == "resourcequota/cloudops-iac-quota"
+          - limit_check.stdout == "limitrange/cloudops-iac-limits"
+        success_msg: "All Kubernetes resources are operational."
+        fail_msg: "One or more Kubernetes checks failed."
+
+    - name: Generate validation report
+      ansible.builtin.copy:
+        dest: ../docs/portfolio/ansible-validation-report.md
+        content: |
+          # Ansible Validation Report
+
+          - Kubernetes API: {{ api_check.stdout }}
+          - Namespace: {{ namespace_check.stdout }}
+          - ResourceQuota: {{ quota_check.stdout }}
+          - LimitRange: {{ limit_check.stdout }}
+
+          Status: SUCCESS
+        mode: "0644"
+      register: report_result
+
+    - name: Display final result
+      ansible.builtin.debug:
+        msg: "CloudOps Kubernetes validation completed successfully."
