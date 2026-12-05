@@ -6,7 +6,7 @@ A full-stack DevOps and Cloud Engineering portfolio project.
 
 CloudOps Platform is designed to demonstrate modern DevOps practices, backend development, automation, security and monitoring.
 
-The backend is built with Python and FastAPI. The frontend will use Angular.
+The platform combines a FastAPI backend, an Angular frontend and a PostgreSQL database. It includes a local Kubernetes environment with Kind, Helm deployments, Argo CD GitOps, security scanning and observability.
 
 ## Current Features
 
@@ -16,6 +16,8 @@ The backend is built with Python and FastAPI. The frontend will use Angular.
 - Password hashing with Argon2
 - PostgreSQL database integration
 - SQLAlchemy ORM
+- Angular frontend served with Nginx
+- Local Kubernetes deployment with Kind
 - Automated tests with Pytest
 - Code quality checks with Ruff
 - Local PostgreSQL deployment with Docker Compose
@@ -25,14 +27,14 @@ The backend is built with Python and FastAPI. The frontend will use Angular.
 | Area | Technologies |
 |---|---|
 | Backend | Python, FastAPI |
-| Frontend | Angular (planned) |
+| Frontend | Angular, TypeScript, Nginx |
 | Database | PostgreSQL, SQLAlchemy |
 | Authentication | JWT, Argon2 |
 | Containers | Docker, Docker Compose |
 | Testing | Pytest, HTTPX |
 | Code Quality | Ruff |
 
-## DevOps Roadmap
+## DevOps & Cloud Capabilities
 
 | Area | Technologies |
 |---|---|
@@ -138,23 +140,30 @@ Health check: http://localhost:8000/health
 
 ## Project Status
 
-Backend development is in progress.
+The project includes a full-stack application and a local DevOps platform.
 
-Implemented:
-- FastAPI REST API
-- PostgreSQL integration
-- JWT authentication
-- Argon2 password hashing
-- Protected user profile endpoint
-- Six automated authentication tests
-- Ruff code quality checks
+Implemented and documented:
+- FastAPI REST API with JWT authentication and Argon2 password hashing
+- PostgreSQL integration and SQLAlchemy ORM
+- Angular frontend served by Nginx
+- Automated backend tests with Pytest and code quality checks with Ruff
+- GitHub Actions CI: backend linting, backend tests and Angular production build
+- Local Kubernetes deployment with Kind
+- Helm chart for application deployment
+- Argo CD GitOps configuration
+- Trivy filesystem scans for vulnerabilities, misconfigurations and secrets
+- HashiCorp Vault lab integration
+- Prometheus and Grafana monitoring
+- Loki and Grafana Alloy log collection
+- k6 performance testing assets
+- Terraform and Ansible infrastructure automation assets
 
-Upcoming:
-- Angular frontend
-- Docker containerization of the application
-- CI/CD with GitHub Actions
-- Kubernetes deployment
-- Monitoring and security tools
+### CI and security notes
+
+The CI workflow runs on pushes and pull requests targeting `main`.
+The Trivy workflow currently uses `exit-code: '0'`: findings are reported but do not fail the workflow. This is a diagnostic configuration, not an enforced security gate.
+
+The Kubernetes, Vault and observability environment is intended for local portfolio and laboratory demonstrations, not production deployment.
 
 ## Author
 
@@ -185,18 +194,7 @@ kubectl get services -n cloudops-dev
 kubectl get deployments -n cloudops-dev
 ```
 
-## Phase 6 - Kubernetes avec Kind
-
-- Cluster : cloudops-cluster
-- Namespace : cloudops-dev
-- Frontend Angular/Nginx : NodePort 30080
-- Backend FastAPI : ClusterIP 8000
-- PostgreSQL 16 : ClusterIP 5432
-- Frontend : http://localhost:8081
-- API : http://localhost:8081/docs
-- Health check : http://localhost:8081/health
-
-Les secrets sont stockés dans Kubernetes Secret cloudops-secrets. PostgreSQL utilise un stockage persistant local dans le nœud Kind.
+Les secrets applicatifs sont stockés dans le Secret Kubernetes `cloudops-secrets`. PostgreSQL utilise un stockage persistant local dans le nœud Kind.
 
 ## Phase 7 - Helm
 
